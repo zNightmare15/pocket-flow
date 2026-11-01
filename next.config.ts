@@ -1,7 +1,35 @@
 import type { NextConfig } from "next";
 
+const securityHeaders = [
+  {
+    key: "X-Frame-Options", // Evitamos el clickjacking
+    value: "DENY",
+  },
+  {
+    key: "X-Content-Type-Options", // Evitar ejecutar malware disfrazado
+    value: "nosniff",
+  },
+  {
+    key: "Referrer-Policy", //Controla info de la URL al hacer click en enlaces externos, muuy importante
+    value: "strict-origin-when-cross-origin",
+  },
+  {
+    key: "Permissions-Policy", //Desactiva permisos de hardware innecesarios
+    value: "camera = (), microphone = (), geolocation = ()",
+  },
+  {
+    key: "Content-Security-Policy", // Evitamos ataques XSS y otro tipo de inyecciones"
+    value:[ "default-src 'self'", "script-src 'self' 'unsafe-eval 'unsafe-inline",
+     // lo de arriba es necesario para que funcione el hot reload de Next.js, pero en producción se debería eliminar IMPORTANTEEEEE
+           "style-src 'self' 'unsafe-inline'", //esto es necesario para el tailwind CSS
+           "img-src 'self' data: blobl:", //esto permite imagenes locales y blobs
+           "font-src 'self'", "connect-src 'self'", "frame-ancestors 'none'",
+    ].join("; "),   
+  },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  //Opciones de configuración de Next.js
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -12,6 +40,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  }
 };
 
 export default nextConfig;
