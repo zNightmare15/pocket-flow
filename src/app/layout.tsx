@@ -29,7 +29,8 @@ export const viewport: Viewport = { //adaptamos el viewport a iphone que es dond
     initialScale: 1,
     maximumScale: 1,
     viewportFit: "cover",
-    themeColor: "#09090b"
+    themeColor: "#09090b",
+    colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

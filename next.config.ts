@@ -18,12 +18,16 @@ const securityHeaders = [
     value: "camera = (), microphone = (), geolocation = ()",
   },
   {
-    key: "Content-Security-Policy", // Evitamos ataques XSS y otro tipo de inyecciones"
-    value:[ "default-src 'self'", "script-src 'self' 'unsafe-eval 'unsafe-inline",
-     // lo de arriba es necesario para que funcione el hot reload de Next.js, pero en producción se debería eliminar IMPORTANTEEEEE
-           "style-src 'self' 'unsafe-inline'", //esto es necesario para el tailwind CSS
-           "img-src 'self' data: blobl:", //esto permite imagenes locales y blobs
-           "font-src 'self'", "connect-src 'self'", "frame-ancestors 'none'",
+    key: "Content-Security-Policy", // Evitamos ataques XSS y otro tipo de inyecciones
+    value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+      // lo de arriba es necesario para que funcione el hot reload de Next.js, pero en producción se debería eliminar IMPORTANTEEEEE
+      "style-src 'self' 'unsafe-inline'", // esto es necesario para el tailwind CSS
+      "img-src 'self' data: blob:", // esto permite imagenes locales y blobs
+      "font-src 'self'",
+      "connect-src 'self'",
+      "frame-ancestors 'none'",
     ].join("; "),   
   },
 ];
