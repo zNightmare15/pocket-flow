@@ -1,0 +1,9 @@
+{
+  "name": "PocketFlow - Gastos y Deudas",
+  "short_name": "PocketFlow",
+  "description": "Control sencillo de gastos personales y deudas con amigos",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b"
+}

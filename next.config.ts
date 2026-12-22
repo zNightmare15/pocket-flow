@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
+
 const securityHeaders = [
   {
     key: "X-Frame-Options", // Evitamos el clickjacking
@@ -28,14 +30,18 @@ const securityHeaders = [
       "font-src 'self'",
       "connect-src 'self'",
       "frame-ancestors 'none'",
-    ].join("; "),   
+    ].join("; "),
   },
 ];
 
 const nextConfig: NextConfig = {
-  //Opciones de configuración de Next.js
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Exportación estática para GitHub Pages (en local sigue funcionando normal en localhost:3000)
+  output: isGitHubPages ? "export" : undefined,
+  basePath: isGitHubPages ? "/pocket-flow" : "",
+  assetPrefix: isGitHubPages ? "/pocket-flow/" : undefined,
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -44,14 +50,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-    ];
-  }
+  ...(isGitHubPages
+    ? {}
+    : {
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;

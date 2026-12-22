@@ -15,13 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = { // Metadatos de la aplicacion
   title: "PocketFlow- Gestión de gastos y deudas.",
   description: "¡Controla tu finanzas personales y de tu grupo de amigos con PocketFlow!",
+  manifest: "./manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "PocketFlow",
   },
-
-  
 };
 
 export const viewport: Viewport = { //adaptamos el viewport a iphone que es donde mayormentle usare la app
